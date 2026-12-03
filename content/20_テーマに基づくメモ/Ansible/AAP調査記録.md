@@ -7,7 +7,7 @@ aliases:
 title: Ansible Automation Platform 調査記録
 created: 2026-12-03
 modified: 2026-12-04
-published: 2026-12-03T15:37:59.070Z
+published: 2026-12-03T15:52:42.054Z
 tags:
   - ansible
   - ansible-automation-platform
@@ -19,6 +19,7 @@ tags:
   - execution-environment
 updated: 2026-12-04
 draft: false
+comments: false
 summary: Red Hat Ansible Automation Platformの構成、認証、実行経路、対応OS、インストール方式、サブスクリプション、およびOracle Linux Automation製品との違いを整理する。調査の発端となったソフトウェア一覧のAAP記載は、最終的にサンプル転記による誤記と判明した。
 ---
 
