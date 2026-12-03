@@ -1,15 +1,18 @@
 ---
 publish: true
+aliases:
+  - GitHub Copilot
 title: GitHub Copilot
-created: 2026-10-05T11:52:21.712Z
-modified: 2026-10-25T16:09:31.872Z
-published: 2026-10-25T16:09:31.872Z
+created: 2026-10-24
+modified: 2026-12-04
+published: 2026-12-03T17:01:48.788Z
 tags:
   - AI
   - GitHubCopilot
-date:
+updated: 2026-12-04
 draft: false
 comments: false
+summary: GitHub Copilotの導入方法、VS Codeでのコード補完・Chat・Agent・Planモードの使い方と、M365 Copilotとの使い分けをまとめた実践メモ。
 ---
 
 # 概要
@@ -25,15 +28,13 @@ GitHub Copilotは、プログラムの作成、修正、理解をAIで支援す�
 
 ## GitHub Copilotの導入
 
-1. GitHub上で使用する（上の方にあるCopilotアイコンでエディタ起動）
+1. GitHub.com上からCopilotを使用する（上の方にあるCopilotアイコンでエディタ起動）
 2. [[VSCode]]などのIDEから使用する（拡張機能をインストールする）
 3. GitHub Copilotアプリから使用する
 
 ## VSCodeのGitHub Copilot拡張
 
 [[VSCode]]でGitHub Copilotを使用するには、GitHub Copilotの拡張機能をインストールし、GitHubアカウントでサインインします。
-
-GitHub Copilotを中心に、現在は次の拡張機能を使用しています。
 
 - GitHub Copilot
   - コードの補完やCopilot Chatなど、GitHub Copilotの中心となる拡張機能
@@ -128,6 +129,13 @@ Planモードでは、すぐにコードを変更せず、最初に対象の調�
 作成された計画を確認した後、Agentモードへ渡して実装を開始することもできます。
 自分で構造を理解して判断し、実際の調査や作業をGitHub Copilotに支援してもらう場合にも使いやすいモードです。
 
+```mermaid
+flowchart LR
+    P["Plan<br/>調査・計画"] --> H[人間が確認]
+    H --> A["Agent<br/>実装"]
+    A --> V[人間が差分・結果を確認]
+```
+
 ## GitHub Copilotを使用するときの注意点
 
 GitHub Copilotの提案は、そのまま採用するのではなく、コードレビューと同じように確認する必要があります。
@@ -167,22 +175,23 @@ GitHub Copilotの利点は、開いているプロジェクトやファイルを
 ソースコードの解析や修正の提案はどちらでも出来るのですが、GitHub Copilotでは、利用する機能やモデルによってAIクレジットを消費するため、ソースコードの整理はM365 Copilotで行い、繰り返し編集と実行が必要な作業はGitHub Copilotで実施しています。
 
 この流れを図にすると以下のようになります。
+この流れを図にすると以下のようになります。
 
 ```mermaid
 flowchart LR
-    A[人間が目的と判断基準を決める]
-    B[Copilotに調査や作業を依頼する]
-    C[変更差分と実行結果を確認する]
-    D{要求を満たしているか}
-    E[成果物へ反映する]
-    F[追加指示または修正を依頼する]
-    
-    A --> B
-    B --> C
-    C --> D
-    D -->|はい| E
-    D -->|いいえ| F
-    F --> B
+    A[人間が目的と判断基準を決める]
+    B[Copilotに調査や作業を依頼する]
+    C[変更差分と実行結果を確認する]
+    D{要求を満たしているか}
+    E[成果物へ反映する]
+    F[追加指示または修正を依頼する]
+
+    A --> B
+    B --> C
+    C --> D
+    D -->|はい| E
+    D -->|いいえ| F
+    F --> B
 ```
 
 GitHub Copilotを使いこなすには、AIへの指示方法だけでなく、[[VSCode]]、Git、GitHub、ファイル操作、検索、差分確認などの基本操作も重要になります。
