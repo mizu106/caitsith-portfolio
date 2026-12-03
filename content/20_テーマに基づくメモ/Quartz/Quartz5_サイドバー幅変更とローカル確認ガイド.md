@@ -2,16 +2,16 @@
 publish: true
 title: Quartz5 サイドバー幅変更とローカル確認ガイド
 created: 2026-10-23
-modified: 2026-10-25T17:39:49.077Z
+modified: 2026-10-27T00:06:53.423Z
 published: 2026-10-23
 tags:
   - Quartz
   - GitHub
   - SCSS
   - 運用手順
+date: 2026-10-23
 draft: false
 comments: false
-date: 2026-10-23
 ---
 
 # Quartz 5 サイドバー幅変更とローカル確認ガイド
